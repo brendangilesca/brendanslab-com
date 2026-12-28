@@ -1,0 +1,166 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { POST_TAGS } from '../content.config';
+import { getTagPillClass, formatLongDate, estimateReadTime, withBase } from '../utils/tags';
+
+const rawPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const renderedPosts = await Promise.all(
+  rawPosts.map(async (post) => {
+    const { Content } = await render(post);
+    return { post, Content };
+  })
+);
+---
+
+<Base title="Brendan’s Lab">
+  <!-- Retro Blueprint / Synth Grid Banner -->
+  <div class="lab-banner w-full h-[22vh] min-h-[150px] max-h-[240px] border-b border-[var(--border)] flex items-end">
+    <div class="site-container w-full pb-5 flex items-center justify-between text-xs font-mono-meta text-white/75">
+      <span class="px-2.5 py-1 rounded bg-black/40 border border-white/15 backdrop-blur-sm">
+        LAB_LOG // v1.0
+      </span>
+      <span class="hidden sm:inline px-2.5 py-1 rounded bg-black/40 border border-white/15 backdrop-blur-sm">
+        HOBBIES · BUILDS · EXPERIMENTS
+      </span>
+    </div>
+  </div>
+
+  <div class="site-container pt-10">
+    <!-- Hero Title -->
+    <header class="space-y-3">
+      <h1 class="font-heading text-4xl sm:text-[3.48rem] sm:leading-[3.48rem] font-bold tracking-tight text-[var(--ink-heading)]">
+        Brendan’s Lab
+      </h1>
+      <p class="font-mono-meta text-sm sm:text-base text-[var(--muted)] max-w-2xl">
+        Side projects, hobbies, tinkering, and notes from the workbench.
+      </p>
+    </header>
+
+    <!-- Divider -->
+    <hr class="my-8 border-0 border-t border-[var(--border)]" />
+
+    <!-- Latest Lab Notes Section -->
+    <section id="latest-blog-posts" class="space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <h3 class="font-heading text-2xl sm:text-[1.65rem] font-bold text-[var(--ink-heading)]">
+          Latest from the Lab
+        </h3>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            data-tag-filter="All"
+            data-pill-class=""
+            class="filter-btn font-mono-meta text-xs px-2.5 py-1 rounded border cursor-pointer whitespace-nowrap transition-colors"
+          >
+            All
+          </button>
+          {POST_TAGS.map((tag) => (
+            <button
+              type="button"
+              data-tag-filter={tag}
+              data-pill-class={getTagPillClass(tag)}
+              class="filter-btn font-mono-meta text-xs px-2.5 py-1 rounded border cursor-pointer whitespace-nowrap transition-colors"
+            >
+              {tag}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Vertical Single-Column Full-Post Feed Cards -->
+      <div class="flex flex-col gap-6">
+        {renderedPosts.map(({ post, Content }) => (
+          <article
+            class="feed-card rounded-xl bg-[var(--card-bg)] hover:bg-[var(--card-bg-hover)] border border-[var(--card-border)] transition-colors p-6 sm:p-7 space-y-4"
+            style="box-shadow: rgba(0, 0, 0, 0.12) 0px 20px 40px -10px;"
+            data-post-tag={post.data.tag}
+          >
+            <div class="space-y-2.5">
+              <a
+                href={withBase(`/posts/${post.id}/`)}
+                class="font-heading text-xl sm:text-[1.35rem] font-semibold leading-[1.4] text-[var(--ink-heading)] hover:underline decoration-[var(--accent-2)] underline-offset-4 block"
+              >
+                {post.data.title}
+              </a>
+
+              <div class="font-mono-meta flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-[var(--muted)]">
+                <span class={`tag-pill ${getTagPillClass(post.data.tag)}`}>
+                  {post.data.tag}
+                </span>
+                <time datetime={post.data.date.toISOString()} class="text-[var(--ink-body)]">
+                  {formatLongDate(post.data.date)}
+                </time>
+                <span>·</span>
+                <span class="text-[var(--ink-body)]">Brendan Giles</span>
+                <span>·</span>
+                <span>{estimateReadTime(post.body)}</span>
+              </div>
+            </div>
+
+            <div class="prose-post pt-1">
+              <Content />
+            </div>
+
+            <div class="pt-3">
+              <div class="w-1/3 h-[2px] rounded-full" style="background: var(--post-rule);"></div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p id="empty-feed" class="hidden py-10 text-center text-sm text-[var(--muted)]">
+        No posts in this category yet.
+      </p>
+    </section>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('[data-tag-filter]');
+    const cards = document.querySelectorAll('.feed-card');
+    const emptyEl = document.getElementById('empty-feed');
+
+    function setFilter(tag: string | null) {
+      const target = tag || 'All';
+      let shown = 0;
+      buttons.forEach((btn) => {
+        const el = btn as HTMLElement;
+        const active = el.getAttribute('data-tag-filter') === target;
+        const pillClass = el.getAttribute('data-pill-class');
+        el.setAttribute('aria-pressed', active ? 'true' : 'false');
+
+        if (pillClass) {
+          el.classList.toggle(pillClass, active);
+        }
+
+        if (active && pillClass) {
+          el.style.backgroundColor = '';
+          el.style.color = '';
+          el.style.borderColor = 'transparent';
+        } else if (active) {
+          el.style.backgroundColor = 'var(--filter-active-bg)';
+          el.style.color = 'var(--filter-active-ink)';
+          el.style.borderColor = 'var(--filter-active-bg)';
+        } else {
+          el.style.backgroundColor = 'var(--card-bg)';
+          el.style.color = 'var(--muted)';
+          el.style.borderColor = 'var(--border)';
+        }
+      });
+      cards.forEach((card) => {
+        const match = target === 'All' || card.getAttribute('data-post-tag') === target;
+        card.classList.toggle('hidden', !match);
+        if (match) shown++;
+      });
+      if (emptyEl) emptyEl.classList.toggle('hidden', shown > 0);
+    }
+
+    buttons.forEach((btn) =>
+      btn.addEventListener('click', () => setFilter(btn.getAttribute('data-tag-filter')))
+    );
+    setFilter('All');
+  </script>
+</Base>

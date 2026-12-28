@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+:root,
+html[data-theme="dark"] {
+  --bg: #13111c;
+  --navbar-bg: rgba(19, 17, 28, 0.88);
+  --card-bg: #1d1a2b;
+  --card-bg-hover: #252138;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --border: #352e52;
+  --ink-heading: #ffffff;
+  --ink-body: #e8e4f5;
+  --nav-ink: #e8e4f5;
+  --muted: #a69cc7;
+  --post-rule: linear-gradient(90deg, #ff5d8f, #ffb703, #00f5d4);
+  --accent-1: #ff5d8f;
+  --accent-2: #00f5d4;
+  --accent-3: #ffb703;
+  --filter-active-bg: #00f5d4;
+  --filter-active-ink: #13111c;
+
+  --pill-projects-bg: #7c2d12;
+  --pill-projects-ink: #fed7aa;
+  --pill-builds-bg: #0f5132;
+  --pill-builds-ink: #a7f3d0;
+  --pill-experiments-bg: #6b21a8;
+  --pill-experiments-ink: #f3e8ff;
+  --pill-code-bg: #0e4f6e;
+  --pill-code-ink: #bae6fd;
+  --pill-hobbies-bg: #881337;
+  --pill-hobbies-ink: #fecdd3;
+  --pill-notes-bg: #713f12;
+  --pill-notes-ink: #fef08a;
+}
+
+html[data-theme="light"] {
+  --bg: #fdfaf3;
+  --navbar-bg: rgba(253, 250, 243, 0.92);
+  --card-bg: #ffffff;
+  --card-bg-hover: #fff8eb;
+  --card-border: #e8dfd0;
+  --border: #dfd3c0;
+  --ink-heading: #191528;
+  --ink-body: #2d2740;
+  --nav-ink: #2d2740;
+  --muted: #6c6382;
+  --post-rule: linear-gradient(90deg, #e11d48, #d97706, #0d9488);
+  --accent-1: #e11d48;
+  --accent-2: #0d9488;
+  --accent-3: #d97706;
+  --filter-active-bg: #191528;
+  --filter-active-ink: #fdfaf3;
+
+  --pill-projects-bg: #ffedd5;
+  --pill-projects-ink: #9a3412;
+  --pill-builds-bg: #d1fae5;
+  --pill-builds-ink: #065f46;
+  --pill-experiments-bg: #f3e8ff;
+  --pill-experiments-ink: #6b21a8;
+  --pill-code-bg: #e0f2fe;
+  --pill-code-ink: #075985;
+  --pill-hobbies-bg: #ffe4e6;
+  --pill-hobbies-ink: #9f1239;
+  --pill-notes-bg: #fef9c3;
+  --pill-notes-ink: #854d0e;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink-body);
+  font-family: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-heading {
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.font-mono-meta {
+  font-family: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.site-container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .site-container {
+    padding-left: 6rem;
+    padding-right: 6rem;
+  }
+}
+
+/* Retro colourful stripe accent */
+.retro-stripe {
+  height: 4px;
+  background: linear-gradient(90deg, #ff5d8f 0%, #ffb703 25%, #00f5d4 50%, #38bdf8 75%, #a855f7 100%);
+}
+
+/* Retro blueprint / workshop banner */
+.lab-banner {
+  background-color: #161224;
+  background-image:
+    radial-gradient(circle at 18% 45%, rgba(255, 93, 143, 0.28), transparent 45%),
+    radial-gradient(circle at 55% 65%, rgba(0, 245, 212, 0.22), transparent 45%),
+    radial-gradient(circle at 85% 35%, rgba(255, 183, 3, 0.26), transparent 42%),
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+}
+
+/* Tag pills */
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: "Space Mono", monospace;
+  font-size: 0.78rem;
+  line-height: 1.125rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.pill-projects {
+  background-color: var(--pill-projects-bg);
+  color: var(--pill-projects-ink);
+}
+
+.pill-builds {
+  background-color: var(--pill-builds-bg);
+  color: var(--pill-builds-ink);
+}
+
+.pill-experiments {
+  background-color: var(--pill-experiments-bg);
+  color: var(--pill-experiments-ink);
+}
+
+.pill-code {
+  background-color: var(--pill-code-bg);
+  color: var(--pill-code-ink);
+}
+
+.pill-hobbies {
+  background-color: var(--pill-hobbies-bg);
+  color: var(--pill-hobbies-ink);
+}
+
+.pill-notes {
+  background-color: var(--pill-notes-bg);
+  color: var(--pill-notes-ink);
+}
+
+/* Body prose in Space Mono */
+.prose-post {
+  font-family: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-body);
+}
+
+.prose-post > p {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.prose-post > p:first-child {
+  margin-top: 0;
+}
+
+.prose-post strong {
+  color: var(--ink-heading);
+  font-weight: 700;
+}
+
+.prose-post a {
+  color: var(--accent-2);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: opacity 0.15s ease;
+}
+
+.prose-post a:hover {
+  opacity: 0.8;
+}
+
+.prose-post ul,
+.prose-post ol {
+  margin: 1rem 0;
+  padding-left: 1.4rem;
+}
+
+.prose-post ul {
+  list-style-type: disc;
+}
+
+.prose-post ol {
+  list-style-type: decimal;
+}
+
+.prose-post li {
+  margin: 0.35rem 0;
+}
+
+.prose-post blockquote {
+  border-left: 3px solid var(--accent-1);
+  padding-left: 1rem;
+  color: var(--muted);
+  font-style: italic;
+  margin: 1.25rem 0;
+}
+
+.prose-post img {
+  border-radius: 0.65rem;
+  border: 1px solid var(--border);
+  margin: 1.25rem 0;
+  max-width: 100%;
+  height: auto;
+}
+
+.prose-post code {
+  font-family: "Space Mono", monospace;
+  color: var(--accent-1);
+  background-color: rgba(135, 131, 120, 0.16);
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+}

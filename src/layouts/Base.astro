@@ -1,0 +1,134 @@
+---
+import '../styles/global.css';
+import { withBase } from '../utils/tags';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Brendan's Lab — side projects, hobbies, builds, and experiments.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-AU" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="alternate" type="application/rss+xml" title="Brendan's Lab RSS" href={withBase('/rss.xml')} />
+    <title>{title}</title>
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('bl-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink-body)]">
+    <div class="retro-stripe w-full"></div>
+
+    <!-- Frosted navbar -->
+    <nav
+      class="sticky top-0 z-30 h-[66px] border-b border-[var(--border)] backdrop-blur-md transition-colors"
+      style="background-color: var(--navbar-bg);"
+    >
+      <div class="site-container h-full flex items-center justify-between">
+        <a
+          href={withBase('/')}
+          class="font-heading text-base font-bold text-[var(--ink-heading)] hover:opacity-80 transition-opacity inline-flex items-center gap-2"
+        >
+          <span
+            class="inline-block w-2.5 h-2.5 rounded-sm"
+            style="background: linear-gradient(135deg, #ff5d8f, #ffb703, #00f5d4);"
+            aria-hidden="true"
+          ></span>
+          <span>Brendan’s Lab</span>
+        </a>
+        <div class="flex items-center gap-4">
+          <a
+            href={withBase('/about/')}
+            class="font-mono-meta text-sm text-[var(--nav-ink)] opacity-75 hover:opacity-100 transition-opacity"
+          >
+            About
+          </a>
+          <a
+            href={withBase('/rss.xml')}
+            class="font-mono-meta text-sm text-[var(--nav-ink)] opacity-75 hover:opacity-100 transition-opacity"
+          >
+            RSS
+          </a>
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle light and dark theme"
+            class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--card-bg)] text-[var(--ink-heading)] hover:bg-[var(--card-bg-hover)] transition-colors cursor-pointer"
+          >
+            <svg id="icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+            <svg id="icon-moon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="site-container mt-20 pt-8 pb-12 border-t border-[var(--border)] text-xs text-[var(--muted)] flex flex-wrap items-center justify-between gap-2">
+      <p class="leading-relaxed">
+        Brendan’s Lab — hobbies, experiments, and weekend builds.
+      </p>
+      <a
+        href="https://brendangiles.com"
+        class="hover:text-[var(--ink-heading)] underline underline-offset-4 transition-colors"
+      >
+        brendangiles.com →
+      </a>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('theme-toggle');
+      const sun = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+
+      function syncIcons() {
+        const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+        if (sun && moon) {
+          sun.classList.toggle('hidden', theme !== 'dark');
+          moon.classList.toggle('hidden', theme !== 'light');
+        }
+      }
+
+      btn?.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('bl-theme', next);
+        } catch (e) {}
+        syncIcons();
+      });
+
+      syncIcons();
+    </script>
+  </body>
+</html>
