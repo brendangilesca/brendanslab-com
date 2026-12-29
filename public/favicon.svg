@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Brendan's Lab">
+  <rect width="64" height="64" rx="12" fill="#13111c" />
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="none" stroke="#352e52" stroke-width="2" />
+  <rect x="8" y="50" width="9" height="4" rx="1" fill="#ff5d8f" />
+  <rect x="18" y="50" width="9" height="4" rx="1" fill="#ffb703" />
+  <rect x="28" y="50" width="9" height="4" rx="1" fill="#00f5d4" />
+  <rect x="38" y="50" width="9" height="4" rx="1" fill="#38bdf8" />
+  <rect x="48" y="50" width="8" height="4" rx="1" fill="#a855f7" />
+  <text
+    x="32"
+    y="39"
+    text-anchor="middle"
+    fill="#ffffff"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    font-size="28"
+    font-weight="700"
+    letter-spacing="-1"
+  >BL</text>
+</svg>
