@@ -27,6 +27,8 @@ html[data-theme="dark"] {
   --pill-experiments-ink: #f3e8ff;
   --pill-code-bg: #0e4f6e;
   --pill-code-ink: #bae6fd;
+  --pill-games-bg: #115e59;
+  --pill-games-ink: #99f6e4;
   --pill-hobbies-bg: #881337;
   --pill-hobbies-ink: #fecdd3;
   --pill-notes-bg: #713f12;
@@ -59,6 +61,8 @@ html[data-theme="light"] {
   --pill-experiments-ink: #6b21a8;
   --pill-code-bg: #e0f2fe;
   --pill-code-ink: #075985;
+  --pill-games-bg: #ccfbf1;
+  --pill-games-ink: #115e59;
   --pill-hobbies-bg: #ffe4e6;
   --pill-hobbies-ink: #9f1239;
   --pill-notes-bg: #fef9c3;
@@ -144,6 +148,11 @@ html {
 .pill-code {
   background-color: var(--pill-code-bg);
   color: var(--pill-code-ink);
+}
+
+.pill-games {
+  background-color: var(--pill-games-bg);
+  color: var(--pill-games-ink);
 }
 
 .pill-hobbies {

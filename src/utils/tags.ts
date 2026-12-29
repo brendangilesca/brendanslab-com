@@ -8,6 +8,8 @@ export function getTagPillClass(tag: string): string {
       return 'pill-experiments';
     case 'Code & AI':
       return 'pill-code';
+    case 'Games':
+      return 'pill-games';
     case 'Hobbies':
       return 'pill-hobbies';
     case 'Notes':

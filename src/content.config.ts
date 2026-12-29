@@ -6,6 +6,7 @@ export const POST_TAGS = [
   'Builds',
   'Experiments',
   'Code & AI',
+  'Games',
   'Hobbies',
   'Notes',
 ] as const;
