@@ -3,6 +3,15 @@ import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { getTagPillClass, formatLongDate, estimateReadTime, withBase } from '../../utils/tags';
+import {
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_ALT,
+  SITE_URL,
+  buildAuthorPerson,
+  extractDescription,
+  toAbsoluteUrl,
+  toSiteUrl,
+} from '../../utils/seo';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
@@ -22,9 +31,70 @@ const { post, newerPost, olderPost } = Astro.props;
 const { Content } = await render(post);
 const formattedDate = formatLongDate(post.data.date);
 const readTime = estimateReadTime(post.body);
+const siteOrigin = Astro.site ?? SITE_URL;
+const postDescription = extractDescription(post.data.excerpt, post.body, 160);
+const postUrl = toSiteUrl(`/posts/${post.id}/`, siteOrigin);
+const ogImagePath = post.data.heroImage?.src ?? DEFAULT_OG_IMAGE;
+const ogImageUrl = ogImagePath.startsWith(import.meta.env.BASE_URL)
+  ? toAbsoluteUrl(ogImagePath, siteOrigin)
+  : toSiteUrl(ogImagePath, siteOrigin);
+const ogImageAlt = post.data.heroImage
+  ? (post.data.heroAlt ?? post.data.title)
+  : DEFAULT_OG_IMAGE_ALT;
+const authorPerson = buildAuthorPerson(siteOrigin);
+
+const postJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      headline: post.data.title,
+      description: postDescription,
+      datePublished: post.data.date.toISOString(),
+      dateModified: post.data.date.toISOString(),
+      articleSection: post.data.tag,
+      inLanguage: 'en-AU',
+      url: postUrl,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': postUrl,
+      },
+      image: ogImageUrl,
+      author: authorPerson,
+      publisher: authorPerson,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: toSiteUrl('/', siteOrigin),
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: post.data.title,
+          item: postUrl,
+        },
+      ],
+    },
+  ],
+};
 ---
 
-<Base title={`${post.data.title} — Brendan’s Lab`} description={post.data.excerpt}>
+<Base
+  title={`${post.data.title} — Brendan’s Lab`}
+  description={postDescription}
+  ogType="article"
+  ogImage={ogImagePath}
+  ogImageAlt={ogImageAlt}
+  publishedTime={post.data.date}
+  articleSection={post.data.tag}
+  markdownAlternate={`/posts/${post.id}.md`}
+  jsonLd={postJsonLd}
+>
   <article class="site-container pt-14 sm:pt-20">
     <div class="mb-6">
       <a

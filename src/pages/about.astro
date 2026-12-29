@@ -1,9 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
 import { withBase } from '../utils/tags';
+import { SITE_URL, buildAuthorPerson, toSiteUrl } from '../utils/seo';
+
+const siteOrigin = Astro.site ?? SITE_URL;
+const aboutDescription =
+  "About Brendan's Lab — Brendan Giles's personal blog for hobbies, side projects, weekend builds, games, and coding experiments.";
+
+const aboutJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: toSiteUrl('/about/', siteOrigin),
+  name: "About — Brendan's Lab",
+  description: aboutDescription,
+  mainEntity: buildAuthorPerson(siteOrigin),
+};
 ---
 
-<Base title="About — Brendan’s Lab">
+<Base title="About — Brendan’s Lab" description={aboutDescription} jsonLd={aboutJsonLd}>
   <article class="site-container pt-14 sm:pt-20 space-y-6">
     <div>
       <a

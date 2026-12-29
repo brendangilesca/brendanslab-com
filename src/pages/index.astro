@@ -3,6 +3,13 @@ import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { POST_TAGS } from '../content.config';
 import { getTagPillClass, formatLongDate, estimateReadTime, withBase } from '../utils/tags';
+import {
+  DEFAULT_TITLE,
+  DEFAULT_DESCRIPTION,
+  SITE_URL,
+  buildAuthorPerson,
+  buildWebsiteSchema,
+} from '../utils/seo';
 
 const rawPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
@@ -14,9 +21,15 @@ const renderedPosts = await Promise.all(
     return { post, Content };
   })
 );
+
+const siteOrigin = Astro.site ?? SITE_URL;
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [buildWebsiteSchema(siteOrigin), buildAuthorPerson(siteOrigin)],
+};
 ---
 
-<Base title="Brendan’s Lab">
+<Base title={DEFAULT_TITLE} description={DEFAULT_DESCRIPTION} jsonLd={homeJsonLd}>
   <!-- Retro Blueprint / Synth Grid Banner -->
   <div class="lab-banner w-full h-[22vh] min-h-[150px] max-h-[240px] border-b border-[var(--border)] flex items-end">
     <div class="site-container w-full pb-5 flex items-center justify-between text-xs font-mono-meta text-white/75">
@@ -46,9 +59,9 @@ const renderedPosts = await Promise.all(
     <!-- Latest Lab Notes Section -->
     <section id="latest-blog-posts" class="space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
-        <h3 class="font-heading text-2xl sm:text-[1.65rem] font-bold text-[var(--ink-heading)]">
+        <h2 class="font-heading text-2xl sm:text-[1.65rem] font-bold text-[var(--ink-heading)]">
           Latest from the Lab
-        </h3>
+        </h2>
         <div class="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
