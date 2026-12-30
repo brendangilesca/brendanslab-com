@@ -32,29 +32,15 @@ const homeJsonLd = {
 <Base title={DEFAULT_TITLE} description={DEFAULT_DESCRIPTION} jsonLd={homeJsonLd}>
   <!-- Retro Blueprint / Synth Grid Banner -->
   <div class="lab-banner w-full h-[22vh] min-h-[150px] max-h-[240px] border-b border-[var(--border)] flex items-end">
-    <div class="site-container w-full pb-5 flex items-center justify-between text-xs font-mono-meta text-white/75">
+    <div class="site-container w-full pb-5 flex items-center text-xs font-mono-meta text-white/75">
       <span class="px-2.5 py-1 rounded bg-black/40 border border-white/15 backdrop-blur-sm">
         LAB_LOG // v1.0
-      </span>
-      <span class="hidden sm:inline px-2.5 py-1 rounded bg-black/40 border border-white/15 backdrop-blur-sm">
-        HOBBIES · BUILDS · EXPERIMENTS
       </span>
     </div>
   </div>
 
-  <div class="site-container pt-10">
-    <!-- Hero Title -->
-    <header class="space-y-3">
-      <h1 class="font-heading text-4xl sm:text-[3.48rem] sm:leading-[3.48rem] font-bold tracking-tight text-[var(--ink-heading)]">
-        Brendan’s Lab
-      </h1>
-      <p class="font-mono-meta text-sm sm:text-base text-[var(--muted)] max-w-2xl">
-        Side projects, hobbies, tinkering, and notes from the workbench.
-      </p>
-    </header>
-
-    <!-- Divider -->
-    <hr class="my-8 border-0 border-t border-[var(--border)]" />
+  <div class="site-container pt-8 sm:pt-10">
+    <h1 class="sr-only">Brendan’s Lab</h1>
 
     <!-- Latest Lab Notes Section -->
     <section id="latest-blog-posts" class="space-y-6">
